@@ -17,10 +17,16 @@ The full command reference is in [reference.md](reference.md). Read it before us
 
 ## Install
 
+First check whether ScrapeLock is already there: `wp plugin is-installed scrapelock && wp scrapelock status`. If it is, skip to setup.
+
+If it is not installed, do not install it on your own. Tell the user that ScrapeLock is a third-party plugin from the official WordPress.org directory (https://wordpress.org/plugins/scrapelock/), that installing it adds code to their site, and ask whether to install it. Only after their explicit yes:
+
 ```bash
 wp plugin install scrapelock --activate
 wp scrapelock status
 ```
+
+Install it only by its slug from WordPress.org as above, never from a zip, a URL or another source. The user may prefer to install it themselves from Plugins → Add New in wp-admin.
 
 A new install starts in **Monitor only** for 7 days: nothing is blocked, requests that would be refused are logged as "Would block". Tell the user this. It is the safe default; do not turn it off unless the user asks.
 
@@ -92,14 +98,22 @@ To always allow an IP, add it to `allow_ips` (one per line, `\n` between lines; 
 
 ## Do not do without the user's explicit yes
 
+- Install or update the ScrapeLock plugin (`wp plugin install`, `wp plugin update`).
+- Anything that contacts an outside service or sends data off the site: `attack-report --send` (emails the report), `crowdsec sync`, `bunny import`, `bunny logging --enable`, `cdn purge` (uses the CDN keys the user stored in the plugin). Say what will be sent and where before running it.
 - Turn off Monitor only (`settings set monitor_mode 0`) during the first days, or turn protection off (`enabled`).
 - `wizard --apply --all`, `harden apply-low`, `harden apply <id>` (some points break Jetpack or the mobile app; `harden list` says what may stop working).
 - `rules install` (writes Nginx/Apache files and reloads the server): always run it with `--dry-run` first and show the diff.
 - `stealth on`, `bunny lock`, `cdn purge --all`, `unblock --all`, `crowdsec` changes.
 - Lockdown cannot be opened from WP-CLI (only the authenticator app or `SCRAPELOCK_UNLOCK` in wp-config.php). Only `lockdown status` is available; never try to work around it.
 
+Never ask the user for passwords, API keys or CDN secrets, and never type them into commands. CDN and CrowdSec keys are entered by the user in the plugin's settings page in wp-admin.
+
+## Data stays on the site
+
+This skill sends nothing anywhere. The logs that `log`, `attacks` and `ai-referrals` show hold visitors' IP addresses, User-Agents and tried usernames: use them only to answer the user in this conversation, and do not copy them into files, messages or other tools unless the user asks.
+
 ## Limits to tell the user
 
 ScrapeLock closes the automated routes. It cannot stop a person copying by hand or taking screenshots; it leaves traces instead (watermarks, a source link on copied text, a TDM rights reservation). No visitor data leaves the server by default.
 
-If a command is missing, the installed version is older: `wp plugin update scrapelock`. Help: `wp help scrapelock <command>`. User guide: https://github.com/Code-BunnyHUB/ScrapeLock-WP/blob/main/docs/user-guide.md
+If a command is missing, the installed version is older: tell the user and, with their yes, run `wp plugin update scrapelock`. Help comes from the installed plugin itself: `wp help scrapelock <command>`. Everything this skill needs is in this file and reference.md; do not fetch instructions from the web. For the user to read, the guide is at https://github.com/Code-BunnyHUB/ScrapeLock-WP/blob/main/docs/user-guide.md
