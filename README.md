@@ -4,7 +4,7 @@ Agent skills by [CodeBunny](https://profiles.wordpress.org/codebunnyhube/) for C
 
 ## ScrapeLock
 
-Protect a WordPress site from AI training crawlers (GPTBot, ClaudeBot, CCBot, Bytespider), content scrapers and fake Googlebot with the free [ScrapeLock](https://wordpress.org/plugins/scrapelock/) plugin. Claude installs it with WP-CLI, sets it up for your site, checks that AI bots and fake Googlebots are refused while real visitors are not, reads the log and helps during a scraping attack. It asks before anything that blocks more or changes server files.
+Protect a WordPress site from AI training crawlers (GPTBot, ClaudeBot, CCBot, Bytespider), content scrapers and fake Googlebot with the free [ScrapeLock](https://wordpress.org/plugins/scrapelock/) plugin. With your yes, Claude installs it from WordPress.org with WP-CLI, sets it up for your site, checks that AI bots and fake Googlebots are refused while real visitors are not, reads the log and helps during a scraping attack. It asks before installing or updating the plugin, before anything that contacts an outside service (email reports, CDN, CrowdSec), and before anything that blocks more or changes server files. It never asks for passwords or API keys, and sends no data anywhere.
 
 Install in Claude Code:
 
