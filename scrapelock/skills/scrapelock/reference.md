@@ -13,7 +13,7 @@ For the full options of any command: `wp help scrapelock <command>`. Read-only c
 | `blocked [--format=count]` (ro) | IPs blocked now. |
 | `reputation <ip> [--reset]` | An IP's score and events; `--reset` forgets it. |
 | `attacks [--days=N] [--category=<key>] [--top=paths\|ips\|users\|details]` (ro) | Where bots and attackers hit the site. |
-| `attack-report [--days=N] [--format=csv] [--send]` | The attack report; `--send` emails it. |
+| `attack-report [--days=N] [--format=csv] [--send]` | The attack report. `--send` emails it to the site's admin address: only with the user's yes. |
 | `ai-referrals [--days=N] [--pages]` (ro) | Visits sent by AI assistants. |
 | `lockdown status` (ro) | Lockdown state. It cannot be changed from WP-CLI. |
 | `breaker [reset [<feature>] [--history]]` | Features suspended for being too slow (over 200 ms), and resuming them. |
@@ -42,6 +42,8 @@ For the full options of any command: `wp help scrapelock <command>`. Read-only c
 Useful setting names (group "bots"): `monitor_mode`, `block_bots`, `block_fake_crawlers`, `block_empty_ua`, `block_headless`, `block_http_libs`, `block_seo_crawlers`, `block_archivers`, `block_tech_profilers`, `allow_ai_search`, `verify_ai_bots`, `robots_ai_block`, `content_signal`, `bot_list`, `allow_list`, `allow_ips`, `block_ips`, `rate_limit` (pages per minute per IP, default 60), `rate_limit_search`, `rate_limit_rest`, `rate_limit_404`, `rate_limit_datacenter`, `rate_limit_cart`, `rate_limit_coupon`, `human_check`, `reputation`, `ban_strikes`, `ban_minutes`, `auto_emergency`, `ip_header` (remote_addr, x_forwarded_for, x_real_ip, cf_connecting_ip, true_client_ip), `trust_cloudflare`, `trust_bunny`, `trusted_proxies`, `login_limit`, `login_slug`, `countries_block`. Group "general" (content protection in the browser, watermarks, TDM): `enabled`, `scope_posts`, `scope_pages`, `block_selection`, `block_context_menu`, `copy_mode`, `tdm_reservation`, `user_mark`, `text_trace`. Check the exact list with `settings get`.
 
 ## Hardening, server and CDN (change things: ask first)
+
+`bunny`, `cdn purge` and `crowdsec` contact outside services with keys the user stored in wp-admin. Never pass keys on the command line or ask the user for them.
 
 | Command | What it does |
 |---|---|
