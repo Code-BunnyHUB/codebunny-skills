@@ -11,7 +11,7 @@ This policy covers the skills in this repository, including **ScrapeLock**. They
 
 ## The ScrapeLock plugin on your site
 
-The WordPress plugin is separate software that you install yourself. It keeps its logs in your site's own database.
+The WordPress plugin is separate software that you manage yourself. It keeps its logs in your site's own database.
 
 While protection is on, it downloads public lists of IP addresses, such as those of Google, Bing, Apple, DuckDuckGo and data centers. These requests come from your server, so the provider sees your server's IP address. They carry no data about your visitors.
 

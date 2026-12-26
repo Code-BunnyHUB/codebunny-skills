@@ -4,13 +4,13 @@ Agent skills by [CodeBunny](https://profiles.wordpress.org/codebunnyhube/) for C
 
 ## ScrapeLock
 
-Helps you configure, check and troubleshoot the free [ScrapeLock](https://wordpress.org/plugins/scrapelock/) WordPress plugin on a site where you have already installed it. ScrapeLock refuses AI training crawlers (GPTBot, ClaudeBot, CCBot, Bytespider), content scrapers and fake Googlebots on the server.
+Helps you configure, check and troubleshoot the free [ScrapeLock](https://wordpress.org/plugins/scrapelock/) WordPress plugin on a site where it is already active. ScrapeLock refuses AI training crawlers (GPTBot, ClaudeBot, CCBot, Bytespider), content scrapers and fake Googlebots on the server.
 
 CodeBunny makes both this skill and the ScrapeLock plugin. Both are free, with no paid version.
 
 ### What you need
 
-- A WordPress site with ScrapeLock installed and active. The skill does not install or update it; you do that in wp-admin.
+- A WordPress site where ScrapeLock is active. The skill does not add or update plugins; you manage them in wp-admin.
 - [WP-CLI](https://wp-cli.org/) access to the site, for example in its folder or in a container.
 
 ### Examples
@@ -28,7 +28,7 @@ The skill is two text files of instructions: [SKILL.md](scrapelock/skills/scrape
 - **To read:** `wp plugin is-active scrapelock`, and `wp scrapelock` with `status`, `check`, `log`, `blocked`, `reputation`, `attacks`, `ai-referrals`, `emergency status`, `settings get`, `settings set --dry-run` and `wizard`.
 - **To change something, each time only after your yes:** `wp scrapelock` with `settings set`, `settings undo`, `wizard --apply --only=...`, `block`, `unblock` and `emergency on` or `off`.
 
-It is told not to install or update plugins, edit server files or `wp-config.php`, reload the web server, use CDN or CrowdSec features, send reports, or ask for passwords or API keys.
+It is told not to add or update plugins, edit server or WordPress configuration files, reload the web server, use CDN or CrowdSec features, send reports, or ask for passwords or API keys.
 
 ### What it sends and downloads
 
@@ -36,14 +36,9 @@ The skill itself sends and downloads nothing. The output of the commands, which 
 
 The ScrapeLock plugin on your site downloads public lists of IP addresses, for example Google's and Bing's, to tell real crawlers from fakes. Some settings this skill can change make it download more lists. Details are in the [privacy policy](PRIVACY.md).
 
-### Install
+### Get the skill
 
-In Claude Code:
-
-```
-/plugin marketplace add Code-BunnyHUB/codebunny-skills
-/plugin install scrapelock@codebunny
-```
+This repository is a Claude Code plugin marketplace named `codebunny`, and the plugin is `scrapelock`. Claude Code's [documentation](https://code.claude.com/docs/en/discover-plugins) explains how to add a marketplace and a plugin from it.
 
 ### Troubleshooting
 
