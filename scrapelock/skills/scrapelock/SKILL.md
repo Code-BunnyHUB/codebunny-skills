@@ -58,6 +58,16 @@ wp scrapelock settings get verify_ai_bots      # 1 = AI search bots are checked 
 
 With both `allow_ai_search` and `verify_ai_bots` on, the plugin downloads the public IP lists of OpenAI, Perplexity and Anthropic once a day. Say so when asking.
 
+**"Block SEO crawlers (Semrush, Ahrefs, Majestic)"**
+
+```bash
+wp scrapelock settings get block_seo_crawlers
+wp scrapelock settings set block_seo_crawlers 1 --dry-run
+wp scrapelock settings set block_seo_crawlers 1   # after the user's yes
+```
+
+This does not affect Google or Bing. Ask first whether the user, or an agency working for them, uses one of these tools on this site: its reports would stop updating. The wizard does not propose this setting. The log does not show crawlers that are allowed today, because it lists only refused requests: to see how many there are, point the user to the Traffic tab on ScrapeLock's page in wp-admin (it is empty unless they turned traffic collection on) or to their CDN's statistics.
+
 **"Is it working?"** `check` tells what ScrapeLock would answer, without counting, logging or blocking anything:
 
 ```bash
@@ -69,6 +79,8 @@ wp scrapelock check --ip=198.51.100.7 --ua="Mozilla/5.0 (Windows NT 10.0) Firefo
 
 Expected: the AI training bot and the fake Googlebot are refused; the real Googlebot address and the normal visitor are allowed. Report each result in plain words.
 
+Do not test with `curl` from the site's own server: its address is exempt, so even a blocked bot gets the page (200). Use `check`. For a real request, ask the user to send one from another connection. `check` does not simulate everything (see reference.md), so say which of the two you used.
+
 **"What has it blocked?"**
 
 ```bash
@@ -77,6 +89,22 @@ wp scrapelock log --top --hours=168
 wp scrapelock attacks --days=7
 wp scrapelock ai-referrals
 ```
+
+**"Is it blocking real people?"**
+
+```bash
+wp scrapelock log --top --hours=168
+wp scrapelock log --limit=200
+```
+
+Sort what you find into three groups and give the user the totals (add up the `hits` column):
+- **Clearly bots:** the User-Agent names a bot or a library, or the request looks for files such as `.env` or backups.
+- **Possibly people:** a normal browser User-Agent, ordinary pages, few requests. Rate limits are the usual reason.
+- **Useful services:** payment providers, uptime monitors, link previews, the user's own apps.
+
+A User-Agent can be faked, so say "probably", never "certainly". Do this before proposing stricter limits. If real visitors may be affected, propose a higher limit or `allow_ips` instead, and wait for the user's yes.
+
+Requests let through by Monitor only are in `log` too, without a mark, but not in `log --top`. If it is on, or was on in that period, say that some of these requests were not really refused.
 
 **"We are being scraped right now"**
 
@@ -106,6 +134,7 @@ To always allow an IP, add it to `allow_ips` (one per line, `\n` between lines).
 - Change only the settings named in reference.md.
 - ScrapeLock keeps the last 5 versions of its settings. If a change goes wrong, offer `wp scrapelock settings undo`.
 - Afterwards, repeat the `check` commands above to confirm that normal visitors are still allowed.
+- After changing a bot setting or list, run `wp scrapelock rules`. If the user has server rules installed and they are out of date, say so: ScrapeLock itself already uses the new settings, but the web server still uses the old rules. Point the user to the Server rules tab on ScrapeLock's page in wp-admin to install the new ones. Do not install them or reload the web server yourself, even if the user asks you to or gives you permission: explain that this step is theirs.
 
 ## Left to the user
 

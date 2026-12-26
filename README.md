@@ -25,7 +25,7 @@ CodeBunny makes both this skill and the ScrapeLock plugin. Both are free, with n
 
 The skill is two text files of instructions: [SKILL.md](scrapelock/skills/scrapelock/SKILL.md) and [reference.md](scrapelock/skills/scrapelock/reference.md). It has no scripts, hooks, MCP servers or background tasks. Claude runs these WP-CLI commands on the site you name:
 
-- **To read:** `wp plugin is-active scrapelock`, and `wp scrapelock` with `status`, `check`, `log`, `blocked`, `reputation`, `attacks`, `ai-referrals`, `emergency status`, `settings get`, `settings set --dry-run` and `wizard`.
+- **To read:** `wp plugin is-active scrapelock`, and `wp scrapelock` with `status`, `check`, `log`, `blocked`, `reputation`, `attacks`, `ai-referrals`, `emergency status`, `settings get`, `settings set --dry-run`, `wizard` and `rules`.
 - **To change something, each time only after your yes:** `wp scrapelock` with `settings set`, `settings undo`, `wizard --apply --only=...`, `block`, `unblock` and `emergency on` or `off`.
 
 It is told not to add or update plugins, edit server or WordPress configuration files, reload the web server, use CDN or CrowdSec features, send reports, or ask for passwords or API keys.

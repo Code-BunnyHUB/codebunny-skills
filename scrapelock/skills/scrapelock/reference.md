@@ -18,6 +18,7 @@ These are the only `wp scrapelock` commands this skill uses. The plugin has more
 | `settings get <name>` | One setting. |
 | `settings set <name> <value> --dry-run` | What a change would do, without making it. |
 | `wizard` | Proposals for this site. |
+| `rules` | Whether the server rules are installed and match the current settings. Only this form: `rules install` changes server files and is left to the user. |
 
 ## Changes the site: only after the user's explicit yes
 
@@ -32,7 +33,7 @@ These are the only `wp scrapelock` commands this skill uses. The plugin has more
 
 ## Settings this skill may change
 
-- **Bots:** `block_bots`, `block_fake_crawlers`, `block_empty_ua`, `block_headless`, `block_http_libs`, `allow_ai_search`, `verify_ai_bots`, `robots_ai_block`, `bot_list`, `allow_list`
+- **Bots:** `block_bots`, `block_fake_crawlers`, `block_empty_ua`, `block_headless`, `block_http_libs`, `block_seo_crawlers`, `allow_ai_search`, `verify_ai_bots`, `robots_ai_block`, `bot_list`, `allow_list`
 - **IP lists:** `allow_ips`, `block_ips`
 - **Limits:** `rate_limit` (pages per minute per IP), `rate_limit_search`, `rate_limit_rest`, `rate_limit_404`
 - **Real visitor IP:** `ip_header`, `trust_cloudflare`, `trust_bunny`, `trusted_proxies`
