@@ -1,7 +1,7 @@
 {
   "name": "scrapelock",
-  "version": "1.0.2",
-  "description": "Configure, check and troubleshoot the ScrapeLock plugin on a WordPress site where you already installed it: block AI training crawlers and scrapers, allow AI search, and see why a visitor was blocked. Uses WP-CLI and asks before every change.",
+  "version": "1.0.3",
+  "description": "Configure, check and troubleshoot the ScrapeLock plugin on a WordPress site where it is already active: block AI training crawlers and scrapers, allow AI search, and see why a visitor was blocked. Uses WP-CLI and asks before every change.",
   "author": {
     "name": "CodeBunny",
     "url": "https://github.com/Code-BunnyHUB"
