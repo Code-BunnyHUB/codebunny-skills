@@ -1,6 +1,6 @@
 {
   "name": "scrapelock",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Bot protection for WordPress with the free ScrapeLock plugin: block AI bots such as GPTBot, stop scrapers and fake Googlebots, keep AI search, and see why a visitor was blocked. For sites where ScrapeLock is already active. Uses WP-CLI and asks before every change.",
   "author": {
     "name": "CodeBunny",
@@ -19,7 +19,7 @@
     "woocommerce",
     "wp-cli"
   ],
-  "displayName": "ScrapeLock – Bot Protection for WordPress",
+  "displayName": "ScrapeLock",
   "supportUrl": "https://wordpress.org/support/plugin/scrapelock/",
   "documentationUrl": "https://github.com/Code-BunnyHUB/ScrapeLock-WP/blob/main/docs/user-guide.md",
   "privacyPolicyUrl": "https://github.com/Code-BunnyHUB/codebunny-skills/blob/main/PRIVACY.md"
