@@ -4,22 +4,52 @@ Agent skills by [CodeBunny](https://profiles.wordpress.org/codebunnyhube/) for C
 
 ## ScrapeLock
 
-Protect a WordPress site from AI training crawlers (GPTBot, ClaudeBot, CCBot, Bytespider), content scrapers and fake Googlebot with the free [ScrapeLock](https://wordpress.org/plugins/scrapelock/) plugin. With your yes, Claude installs it from WordPress.org with WP-CLI, sets it up for your site, checks that AI bots and fake Googlebots are refused while real visitors are not, reads the log and helps during a scraping attack. It asks before installing or updating the plugin, before anything that contacts an outside service (email reports, CDN, CrowdSec), and before anything that blocks more or changes server files. It never asks for passwords or API keys, and sends no data anywhere.
+Helps you configure, check and troubleshoot the free [ScrapeLock](https://wordpress.org/plugins/scrapelock/) WordPress plugin on a site where you have already installed it. ScrapeLock refuses AI training crawlers (GPTBot, ClaudeBot, CCBot, Bytespider), content scrapers and fake Googlebots on the server.
 
-Install in Claude Code:
+CodeBunny makes both this skill and the ScrapeLock plugin. Both are free, with no paid version.
 
-```
-/plugin install scrapelock --marketplace Code-BunnyHUB/codebunny-skills
-```
+### What you need
 
-On older Claude Code versions:
+- A WordPress site with ScrapeLock installed and active. The skill does not install or update it; you do that in wp-admin.
+- [WP-CLI](https://wp-cli.org/) access to the site, for example in its folder or in a container.
+
+### Examples
+
+- "Block AI training bots on my WordPress site but keep AI search."
+- "Is ScrapeLock working? Check a fake Googlebot, the real one and a normal visitor."
+- "What has ScrapeLock blocked this week?"
+- "A customer says they are blocked. Their IP is 203.0.113.5. Why?"
+- "We are being scraped right now. What can we do?"
+
+### What it runs
+
+The skill is two text files of instructions: [SKILL.md](scrapelock/skills/scrapelock/SKILL.md) and [reference.md](scrapelock/skills/scrapelock/reference.md). It has no scripts, hooks, MCP servers or background tasks. Claude runs these WP-CLI commands on the site you name:
+
+- **To read:** `wp plugin is-active scrapelock`, and `wp scrapelock` with `status`, `check`, `log`, `blocked`, `reputation`, `attacks`, `ai-referrals`, `emergency status`, `settings get`, `settings set --dry-run` and `wizard`.
+- **To change something, each time only after your yes:** `wp scrapelock` with `settings set`, `settings undo`, `wizard --apply --only=...`, `block`, `unblock` and `emergency on` or `off`.
+
+It is told not to install or update plugins, edit server files or `wp-config.php`, reload the web server, use CDN or CrowdSec features, send reports, or ask for passwords or API keys.
+
+### What it sends and downloads
+
+The skill itself sends and downloads nothing. The output of the commands, which can include visitors' IP addresses, becomes part of your conversation with Claude.
+
+The ScrapeLock plugin on your site downloads public lists of IP addresses, for example Google's and Bing's, to tell real crawlers from fakes. Some settings this skill can change make it download more lists. Details are in the [privacy policy](PRIVACY.md).
+
+### Install
+
+In Claude Code:
 
 ```
 /plugin marketplace add Code-BunnyHUB/codebunny-skills
 /plugin install scrapelock@codebunny
 ```
 
-Or copy [`scrapelock/skills/scrapelock`](scrapelock/skills/scrapelock) to `~/.claude/skills/`. Then ask, for example: "Block AI training bots on my WordPress site but keep AI search". Claude needs WP-CLI access to the site (local, over SSH or in a container).
+### Troubleshooting
+
+- **"scrapelock is not a registered wp command":** the plugin is not active on that site, or WP-CLI is looking at another WordPress folder. Check with `wp plugin list`.
+- **Claude blocked or changed something by mistake:** `wp scrapelock settings undo` puts back the previous settings, and `wp scrapelock unblock <ip>` lifts a block.
+- **Anything else:** open an [issue](https://github.com/Code-BunnyHUB/codebunny-skills/issues) or ask in the plugin's [support forum](https://wordpress.org/support/plugin/scrapelock/).
 
 The plugin's source code: [Code-BunnyHUB/ScrapeLock-WP](https://github.com/Code-BunnyHUB/ScrapeLock-WP).
 

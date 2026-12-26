@@ -11,8 +11,8 @@
     {
       "name": "scrapelock",
       "source": "./scrapelock",
-      "description": "Block AI training crawlers (GPTBot, ClaudeBot, CCBot), content scrapers and fake Googlebot on WordPress. Claude sets up and checks the free ScrapeLock plugin with WP-CLI, and asks before installing it or anything that blocks more.",
-      "version": "1.0.1",
+      "description": "Configure, check and troubleshoot the ScrapeLock plugin on a WordPress site where you already installed it: block AI training crawlers and scrapers, allow AI search, and see why a visitor was blocked. Uses WP-CLI and asks before every change.",
+      "version": "1.0.2",
       "author": {
         "name": "CodeBunny"
       },
